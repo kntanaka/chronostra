@@ -11,6 +11,11 @@ export default [
   ...obsidianmd.configs.recommended,
   {
     files: ['src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-unsafe-member-access': 'error',
+      '@typescript-eslint/no-unsafe-argument': 'error',
+      '@typescript-eslint/no-unsafe-call': 'error',
+    },
     languageOptions: {
       globals: {
         $derived: 'readonly',
