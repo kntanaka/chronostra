@@ -1,7 +1,7 @@
 {
   "name": "chronostra",
   "private": true,
-  "version": "0.1.13",
+  "version": "0.1.14",
   "type": "module",
   "scripts": {
     "build": "node esbuild.config.mjs",
@@ -34,6 +34,7 @@
     "@tanstack/virtual-core": "^3.13.19"
   },
   "overrides": {
-    "moment": "^2.31.0"
+    "moment": "^2.31.0",
+    "minimatch@>=7 <11.0.8": "11.0.13"
   }
 }
