@@ -1,6 +1,6 @@
-## Chronostra 0.1.13
+## Chronostra 0.1.14
 
-- Find Chronostra settings in Obsidian's settings search on 1.13 and later. Earlier versions retain the existing settings screen.
-- Validate nested plan data before reading it, including timeline entries, scheduled steps and date ranges. Invalid data is rejected before saving.
+- Updated development dependencies to address npm audit warnings in the lint toolchain.
+- Updated the GitHub Actions used to check out the source and set up Node.js for releases.
 
-No data migration is required.
+This maintenance release keeps the existing plugin behavior and data format. No migration is required.
