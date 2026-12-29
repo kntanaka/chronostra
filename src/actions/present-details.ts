@@ -18,6 +18,9 @@ export function presentDetails(node: HTMLDialogElement) {
     const left = Math.max(rect?.left ?? 0, viewport?.offsetLeft ?? 0);
     const right = Math.min(rect?.right ?? ownerWindow.innerWidth, (viewport?.offsetLeft ?? 0) + (viewport?.width ?? ownerWindow.innerWidth));
     const bottom = keyboardOpen ? viewport.offsetTop + viewport.height : Math.min(rect?.bottom ?? ownerWindow.innerHeight, (viewport?.offsetTop ?? 0) + (viewport?.height ?? ownerWindow.innerHeight));
+    // The host may already start below the status bar. Expose its offset from
+    // the visual viewport so CSS only reserves the remaining safe area.
+    node.style.setProperty('--chrono-detail-top-offset', `${Math.max(0, top - (viewport?.offsetTop ?? 0))}px`);
     node.style.top = `${top}px`;
     node.style.left = `${left}px`;
     node.style.width = `${Math.max(0, right - left)}px`;

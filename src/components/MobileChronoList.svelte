@@ -477,6 +477,9 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    /* Native Obsidian can supply an inset even when WKWebView reports zero.
+       Use the larger inset, minus any space the host has already reserved. */
+    padding-top: max(0px, calc(max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) - var(--chrono-detail-top-offset, 0px)));
     max-width: none;
     max-height: none;
     border: none;
