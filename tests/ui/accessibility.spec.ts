@@ -35,6 +35,42 @@ test('capture is modal, restores focus on close, Escape and submission', async (
   await expect(page.getByRole('button', { name: 'Capture regression', exact: true })).toBeVisible();
 });
 
+test('mobile details stay below the status bar without double-counting the host inset', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await mobile(page);
+  await page.evaluate(() => {
+    document.body.style.setProperty('--safe-area-inset-top', '62px');
+    // Simulate an edge-to-edge iOS Obsidian workspace.
+    const host = document.querySelector<HTMLElement>('.preview-active')!;
+    Object.assign(host.style, { position: 'fixed', inset: '0', width: '100%', margin: '0', border: '0' });
+  });
+  const dialog = await details(page);
+  const nav = dialog.locator('.mobile-detail-nav');
+  const top = () => nav.evaluate(el => el.getBoundingClientRect().top);
+  await expect.poll(top).toBe(62);
+  expect(await dialog.evaluate(el => el.getBoundingClientRect().bottom)).toBe(874);
+  await expect(nav.getByRole('button')).toBeVisible();
+
+  // A partial host inset is topped up rather than counted twice.
+  await page.locator('.preview-active').evaluate(el => { (el as HTMLElement).style.top = '20px'; });
+  await expect.poll(top).toBe(62);
+
+  // A host that already excludes the safe area must not get extra space.
+  await page.locator('.preview-active').evaluate(el => { (el as HTMLElement).style.top = '80px'; });
+  await expect.poll(top).toBe(80);
+
+  // Reflow when the host rotates or its safe area changes.
+  await page.evaluate(() => {
+    document.body.style.setProperty('--safe-area-inset-top', '0px');
+    document.querySelector<HTMLElement>('.preview-active')!.style.top = '0px';
+  });
+  await page.setViewportSize({ width: 874, height: 402 });
+  await expect.poll(top).toBe(0);
+  expect(await dialog.evaluate(el => el.getBoundingClientRect().bottom)).toBe(402);
+  await nav.getByRole('button').click();
+  await expect(dialog).toHaveCount(0);
+});
+
 test('validation targets the invalid field; save/cancel/delete restore focus and preserve notes', async ({ page }) => {
   await mobile(page);
   let dialog = await details(page);
